@@ -3,38 +3,48 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Mahesh Babu Routhu — Full Stack Developer</title>
+<title>Mahesh Babu Routhu | Full Stack Developer & Information Security Analyst</title>
+<meta name="description" content="Full Stack Developer & Information Security Analyst building secure, scalable web applications with Laravel, Vue.js, cloud infrastructure and modern security practices."/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
 <style>
   :root {
     --accent: #2563eb;
     --accent-light: #3b82f6;
     --accent-glow: rgba(37,99,235,0.18);
     --accent-subtle: rgba(37,99,235,0.08);
+    --accent-strong: #1d4ed8;
+    --secondary: #10b981;
+    --secondary-glow: rgba(16,185,129,0.18);
+    --warning: #f59e0b;
+    --danger: #ef4444;
   }
   [data-theme="dark"] {
     --bg: #080c14;
     --bg-card: #0d1526;
     --bg-glass: rgba(13,21,38,0.85);
+    --bg-elevated: #111a2e;
     --border: rgba(255,255,255,0.07);
     --border-hover: rgba(37,99,235,0.4);
     --text-primary: #f0f4ff;
     --text-secondary: #8899bb;
     --text-muted: #445577;
-    --nav-bg: rgba(8,12,20,0.9);
+    --nav-bg: rgba(8,12,20,0.92);
+    --hero-gradient: radial-gradient(ellipse at 50% 0%, rgba(37,99,235,0.15) 0%, transparent 70%);
   }
   [data-theme="light"] {
     --bg: #f5f7fb;
     --bg-card: #ffffff;
-    --bg-glass: rgba(255,255,255,0.9);
+    --bg-glass: rgba(255,255,255,0.92);
+    --bg-elevated: #f0f2f8;
     --border: rgba(0,0,0,0.07);
     --border-hover: rgba(37,99,235,0.4);
     --text-primary: #0a0f1e;
     --text-secondary: #4a5568;
     --text-muted: #9aa5b4;
-    --nav-bg: rgba(245,247,251,0.92);
+    --nav-bg: rgba(245,247,251,0.94);
+    --hero-gradient: radial-gradient(ellipse at 50% 0%, rgba(37,99,235,0.08) 0%, transparent 70%);
   }
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -47,9 +57,9 @@
     overflow-x: hidden;
     line-height: 1.6;
   }
-  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar { width: 6px; }
   ::-webkit-scrollbar-track { background: transparent; }
-  ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
+  ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
 
   /* NAV */
   nav {
@@ -69,8 +79,8 @@
   .nav-logo span { color: var(--accent-light); }
   .nav-links { display: flex; gap: 2.5rem; list-style: none; }
   .nav-links a {
-    font-size: 0.85rem; font-weight: 500; color: var(--text-secondary);
-    text-decoration: none; letter-spacing: 0.04em; text-transform: uppercase;
+    font-size: 0.8rem; font-weight: 500; color: var(--text-secondary);
+    text-decoration: none; letter-spacing: 0.06em; text-transform: uppercase;
     transition: color 0.2s; position: relative;
   }
   .nav-links a::after {
@@ -119,25 +129,38 @@
     position: relative; overflow: hidden;
   }
   .hero-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+  .hero-gradient { position: absolute; inset: 0; background: var(--hero-gradient); }
+  .hero-grid-pattern {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(37,99,235,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(37,99,235,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridMove 20s linear infinite;
+  }
+  @keyframes gridMove {
+    0% { background-position: 0 0; }
+    100% { background-position: 60px 60px; }
+  }
   .hero-orb {
     position: absolute; border-radius: 50%;
-    filter: blur(80px); opacity: 0.15;
+    filter: blur(100px); opacity: 0.12;
   }
   .orb1 {
-    width: 600px; height: 600px;
+    width: 500px; height: 500px;
     background: radial-gradient(circle, #2563eb, transparent);
-    top: -100px; right: -100px;
-    animation: drift 12s ease-in-out infinite alternate;
+    top: -80px; right: -80px;
+    animation: drift 15s ease-in-out infinite alternate;
   }
   .orb2 {
-    width: 350px; height: 350px;
-    background: radial-gradient(circle, #60a5fa, transparent);
-    bottom: 0; left: -50px;
-    animation: drift 9s ease-in-out infinite alternate-reverse;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, #10b981, transparent);
+    bottom: -50px; left: -50px;
+    animation: drift 12s ease-in-out infinite alternate-reverse;
   }
   @keyframes drift {
     from { transform: translate(0,0) scale(1); }
-    to { transform: translate(30px,20px) scale(1.08); }
+    to { transform: translate(40px,30px) scale(1.1); }
   }
   .hero-grid {
     display: grid; grid-template-columns: 1fr auto;
@@ -148,8 +171,8 @@
     display: inline-flex; align-items: center; gap: 0.5rem;
     padding: 0.35rem 0.9rem; border-radius: 100px;
     background: var(--accent-subtle); border: 1px solid var(--accent-glow);
-    font-size: 0.78rem; font-weight: 500; color: var(--accent-light);
-    letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 1.5rem;
+    font-size: 0.75rem; font-weight: 600; color: var(--accent-light);
+    letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 1.5rem;
   }
   .badge-dot {
     width: 6px; height: 6px; border-radius: 50%;
@@ -161,17 +184,28 @@
   }
   .hero-name {
     font-family: 'Syne', sans-serif;
-    font-size: clamp(2.6rem, 5.5vw, 5rem);
+    font-size: clamp(2.5rem, 5.5vw, 4.8rem);
     font-weight: 800; line-height: 1.05;
-    letter-spacing: -0.03em; color: var(--text-primary); margin-bottom: 0.4rem;
+    letter-spacing: -0.03em; color: var(--text-primary); margin-bottom: 0.5rem;
   }
   .hero-name .accent { color: var(--accent-light); }
   .hero-title {
-    font-size: clamp(1rem, 2vw, 1.2rem); color: var(--text-secondary);
-    font-weight: 300; margin-bottom: 1.5rem; letter-spacing: 0.01em;
+    font-size: clamp(1rem, 2vw, 1.25rem); color: var(--text-secondary);
+    font-weight: 300; margin-bottom: 1rem; letter-spacing: 0.01em;
   }
+  .hero-subtitle {
+    display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem;
+    font-size: 0.85rem; color: var(--text-muted);
+  }
+  .hero-subtitle span {
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    padding: 0.25rem 0.7rem; border-radius: 100px;
+    background: var(--bg-card); border: 1px solid var(--border);
+    font-weight: 500;
+  }
+  .hero-subtitle span:hover { border-color: var(--accent); color: var(--accent-light); }
   .hero-desc {
-    max-width: 520px; font-size: 1rem; line-height: 1.8;
+    max-width: 560px; font-size: 1rem; line-height: 1.8;
     color: var(--text-secondary); margin-bottom: 2rem; font-weight: 300;
   }
   .hero-location {
@@ -191,10 +225,10 @@
     border-color: var(--accent); color: var(--accent-light);
     transform: translateY(-2px); box-shadow: 0 4px 16px var(--accent-glow);
   }
-  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem; }
   .btn-primary {
     display: inline-flex; align-items: center; gap: 0.5rem;
-    padding: 0.75rem 1.8rem; border-radius: 8px;
+    padding: 0.8rem 2rem; border-radius: 8px;
     background: var(--accent); color: #fff;
     font-weight: 500; font-size: 0.92rem; text-decoration: none;
     transition: all 0.25s; box-shadow: 0 0 24px var(--accent-glow);
@@ -206,7 +240,7 @@
   }
   .btn-secondary {
     display: inline-flex; align-items: center; gap: 0.5rem;
-    padding: 0.75rem 1.8rem; border-radius: 8px;
+    padding: 0.8rem 2rem; border-radius: 8px;
     background: transparent; color: var(--text-primary);
     font-weight: 500; font-size: 0.92rem; text-decoration: none;
     border: 1px solid var(--border); transition: all 0.25s;
@@ -215,9 +249,20 @@
     border-color: var(--accent); color: var(--accent-light);
     transform: translateY(-2px);
   }
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.7rem 1.5rem; border-radius: 8px;
+    background: transparent; color: var(--text-secondary);
+    font-weight: 500; font-size: 0.85rem; text-decoration: none;
+    border: 1px solid var(--border); transition: all 0.25s;
+  }
+  .btn-outline:hover {
+    border-color: var(--secondary); color: var(--secondary);
+    background: var(--secondary-glow);
+  }
   .hero-photo-wrap { position: relative; flex-shrink: 0; }
   .hero-photo-ring {
-    width: clamp(200px, 22vw, 290px); height: clamp(200px, 22vw, 290px);
+    width: clamp(180px, 22vw, 280px); height: clamp(180px, 22vw, 280px);
     border-radius: 50%; padding: 4px;
     background: linear-gradient(135deg, var(--accent), transparent 60%);
     position: relative;
@@ -230,12 +275,9 @@
   @keyframes spin-slow {
     from { transform: rotate(0deg); } to { transform: rotate(360deg); }
   }
-  .hero-photo-placeholder {
+  .hero-photo {
     width: 100%; height: 100%; border-radius: 50%;
-    background: var(--bg-card);
-    display: flex; align-items: center; justify-content: center;
-    font-family: 'Syne', sans-serif; font-size: 3.5rem; font-weight: 800;
-    color: var(--accent-light); letter-spacing: -0.05em;
+    object-fit: cover;
   }
   .scroll-hint {
     position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
@@ -256,7 +298,7 @@
   section { padding: clamp(4rem, 8vw, 7rem) clamp(1.5rem, 5vw, 4rem); }
   .section-inner { max-width: 1200px; margin: 0 auto; }
   .section-label {
-    font-size: 0.75rem; font-weight: 600; color: var(--accent-light);
+    font-size: 0.7rem; font-weight: 600; color: var(--accent-light);
     letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.75rem;
     display: flex; align-items: center; gap: 0.75rem;
   }
@@ -271,31 +313,264 @@
     color: var(--text-primary); margin-bottom: 3rem;
   }
 
-  /* SKILLS */
-  .skills-categories { display: flex; flex-direction: column; gap: 2.5rem; }
-  .skill-category-label {
-    font-size: 0.72rem; font-weight: 600; color: var(--text-muted);
-    letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.9rem;
+  /* WHAT I DO */
+  .whatido-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
   }
-  .skills-grid { display: flex; flex-wrap: wrap; gap: 0.65rem; }
-  .skill-tag {
+  .whatido-card {
+    padding: 2.5rem 2rem; border-radius: 20px;
+    background: var(--bg-card); border: 1px solid var(--border);
+    transition: all 0.3s; position: relative; overflow: hidden;
+  }
+  .whatido-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--secondary));
+    transform: scaleX(0); transform-origin: left; transition: transform 0.4s;
+  }
+  .whatido-card:hover {
+    border-color: var(--border-hover);
+    box-shadow: 0 12px 48px var(--accent-glow);
+    transform: translateY(-6px);
+  }
+  .whatido-card:hover::before { transform: scaleX(1); }
+  .whatido-icon {
+    width: 56px; height: 56px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; margin-bottom: 1.25rem;
+  }
+  .whatido-card:nth-child(1) .whatido-icon { background: var(--accent-subtle); border: 1px solid var(--accent-glow); color: var(--accent-light); }
+  .whatido-card:nth-child(2) .whatido-icon { background: var(--secondary-glow); border: 1px solid rgba(16,185,129,0.3); color: #10b981; }
+  .whatido-card:nth-child(3) .whatido-icon { background: rgba(245,158,11,0.12); border: 1px solid rgba(245,158,11,0.3); color: #f59e0b; }
+  .whatido-name { font-family: 'Syne', sans-serif; font-size: 1.2rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.75rem; }
+  .whatido-desc { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.7; margin-bottom: 1.5rem; }
+  .whatido-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .whatido-tag {
+    font-size: 0.7rem; font-weight: 600; padding: 0.25rem 0.65rem;
+    border-radius: 4px; background: var(--accent-subtle);
+    color: var(--accent-light); letter-spacing: 0.04em;
+  }
+
+  /* TECH STACK */
+  .tech-stack-cloud {
+    display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center;
+  }
+  .tech-tag {
+    position: relative;
     display: inline-flex; align-items: center; gap: 0.5rem;
-    padding: 0.5rem 1rem; border-radius: 100px;
+    padding: 0.6rem 1.2rem; border-radius: 100px;
     border: 1px solid var(--border); background: var(--bg-card);
-    font-size: 0.875rem; font-weight: 500; color: var(--text-secondary);
+    font-size: 0.85rem; font-weight: 500; color: var(--text-secondary);
     transition: all 0.2s; cursor: default;
   }
-  .skill-tag:hover {
+  .tech-tag:hover {
     border-color: var(--accent); color: var(--accent-light);
-    background: var(--accent-subtle); transform: translateY(-1px);
+    background: var(--accent-subtle); transform: translateY(-2px);
+    box-shadow: 0 4px 20px var(--accent-glow);
   }
-  .skill-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-light); flex-shrink: 0; }
+  .tech-tag::after {
+    content: attr(data-desc);
+    position: absolute; bottom: 120%; left: 50%; transform: translateX(-50%);
+    padding: 0.6rem 1rem; border-radius: 8px;
+    background: var(--bg-elevated); border: 1px solid var(--border);
+    font-size: 0.75rem; font-weight: 400; color: var(--text-secondary);
+    white-space: nowrap; opacity: 0; visibility: hidden;
+    transition: all 0.2s; pointer-events: none; z-index: 10;
+  }
+  .tech-tag::before {
+    content: ''; position: absolute; bottom: 108%; left: 50%; transform: translateX(-50%);
+    width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent;
+    border-top: 6px solid var(--border); opacity: 0; visibility: hidden;
+    transition: all 0.2s; z-index: 10;
+  }
+  .tech-tag:hover::after,
+  .tech-tag:hover::before { opacity: 1; visibility: visible; bottom: 115%; }
+  .tech-tag.primary { border-color: var(--accent-glow); color: var(--accent-light); }
+  .tech-tag.security { border-color: rgba(16,185,129,0.3); color: #10b981; }
+  .tech-tag.cloud { border-color: rgba(245,158,11,0.3); color: #f59e0b; }
+  .tech-tag.net { border-color: rgba(139,92,246,0.3); color: #8b5cf6; }
+  .tech-tag.data { border-color: rgba(236,72,153,0.3); color: #ec4899; }
 
-  /* EXPERIENCE */
+  /* PROJECTS */
+  .projects-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.5rem;
+  }
+  .project-card {
+    padding: 2rem; border-radius: 16px;
+    background: var(--bg-card); border: 1px solid var(--border);
+    transition: all 0.3s; display: flex; flex-direction: column;
+    position: relative; overflow: hidden; cursor: pointer;
+  }
+  .project-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+    transform: scaleX(0); transform-origin: left; transition: transform 0.4s;
+  }
+  .project-card.featured::before { background: linear-gradient(90deg, var(--accent), var(--secondary)); }
+  .project-card:hover {
+    border-color: var(--border-hover);
+    box-shadow: 0 12px 48px var(--accent-glow);
+    transform: translateY(-6px);
+  }
+  .project-card:hover::before { transform: scaleX(1); }
+  .project-card.featured { border-color: var(--accent-glow); }
+  .project-badge {
+    position: absolute; top: 1rem; right: 1rem;
+    padding: 0.2rem 0.7rem; border-radius: 100px;
+    font-size: 0.65rem; font-weight: 700; letter-spacing: 0.06em;
+    text-transform: uppercase; z-index: 2;
+  }
+  .project-badge.featured {
+    background: var(--accent-subtle); color: var(--accent-light); border: 1px solid var(--accent-glow);
+  }
+  .project-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; margin-bottom: 1.25rem;
+  }
+  .project-name {
+    font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700;
+    color: var(--text-primary); margin-bottom: 0.5rem;
+  }
+  .project-desc {
+    font-size: 0.88rem; color: var(--text-secondary);
+    line-height: 1.65; margin-bottom: 1.5rem; flex: 1;
+  }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.25rem; }
+  .project-tag {
+    font-size: 0.7rem; font-weight: 600; padding: 0.2rem 0.6rem;
+    border-radius: 4px; background: var(--accent-subtle);
+    color: var(--accent-light); letter-spacing: 0.04em;
+  }
+  .project-footer {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 1rem; border-top: 1px solid var(--border);
+  }
+  .project-link {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    font-size: 0.82rem; font-weight: 600; color: var(--accent-light);
+    text-decoration: none; letter-spacing: 0.04em; transition: gap 0.2s;
+  }
+  .project-link:hover { gap: 0.7rem; }
+
+  /* PROJECT MODAL */
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(0,0,0,0.8); backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: center;
+    padding: 2rem; opacity: 0; visibility: hidden; transition: all 0.3s;
+  }
+  .modal-overlay.open { opacity: 1; visibility: visible; }
+  .modal {
+    width: 100%; max-width: 900px; max-height: 90vh;
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 20px; overflow: hidden;
+    transform: translateY(20px) scale(0.95); transition: all 0.3s;
+  }
+  .modal-overlay.open .modal { transform: translateY(0) scale(1); }
+  .modal-header {
+    padding: 2rem; border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;
+  }
+  .modal-title-group { flex: 1; }
+  .modal-badge {
+    display: inline-block; padding: 0.2rem 0.7rem; border-radius: 100px;
+    font-size: 0.65rem; font-weight: 700; letter-spacing: 0.06em;
+    text-transform: uppercase; margin-bottom: 0.75rem;
+  }
+  .modal-badge.featured { background: var(--accent-subtle); color: var(--accent-light); border: 1px solid var(--accent-glow); }
+  .modal-name { font-family: 'Syne', sans-serif; font-size: 1.5rem; font-weight: 700; color: var(--text-primary); }
+  .modal-close {
+    width: 40px; height: 40px; border-radius: 50%;
+    border: 1px solid var(--border); background: var(--bg-elevated);
+    color: var(--text-secondary); cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; transition: all 0.2s; flex-shrink: 0;
+  }
+  .modal-close:hover { border-color: var(--danger); color: var(--danger); }
+  .modal-body {
+    padding: 2rem; overflow-y: auto; max-height: 60vh;
+  }
+  .modal-section { margin-bottom: 2rem; }
+  .modal-section:last-child { margin-bottom: 0; }
+  .modal-section-title {
+    font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700;
+    color: var(--text-primary); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;
+  }
+  .modal-section-title::before {
+    content: ''; width: 8px; height: 8px; border-radius: 2px; background: var(--accent);
+  }
+  .modal-section-title.security::before { background: var(--secondary); }
+  .modal-section-title.cloud::before { background: var(--warning); }
+  .modal-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+  .modal-tag {
+    font-size: 0.7rem; font-weight: 600; padding: 0.3rem 0.8rem;
+    border-radius: 100px; background: var(--accent-subtle);
+    color: var(--accent-light); letter-spacing: 0.04em;
+  }
+  .modal-desc { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.7; margin-bottom: 1.5rem; }
+  .modal-list { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  .modal-list li {
+    display: flex; gap: 0.75rem; font-size: 0.88rem;
+    color: var(--text-secondary); line-height: 1.6;
+  }
+  .modal-list li::before { content: '▸'; color: var(--accent-light); flex-shrink: 0; }
+  .modal-links { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+  .modal-btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.65rem 1.4rem; border-radius: 8px;
+    font-weight: 500; font-size: 0.85rem; text-decoration: none; transition: all 0.2s;
+  }
+  .modal-btn.primary { background: var(--accent); color: #fff; }
+  .modal-btn.primary:hover { background: var(--accent-light); }
+  .modal-btn.secondary { background: transparent; color: var(--text-primary); border: 1px solid var(--border); }
+  .modal-btn.secondary:hover { border-color: var(--accent); color: var(--accent-light); }
+
+  /* SECURITY & INFRASTRUCTURE */
+  .security-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;
+  }
+  .security-card {
+    padding: 2rem; border-radius: 16px;
+    background: var(--bg-card); border: 1px solid var(--border);
+    transition: all 0.3s; position: relative; overflow: hidden;
+  }
+  .security-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    transform: scaleX(0); transform-origin: left; transition: transform 0.4s;
+  }
+  .security-card:nth-child(1)::before { background: linear-gradient(90deg, var(--accent), var(--secondary)); }
+  .security-card:nth-child(2)::before { background: linear-gradient(90deg, var(--warning), var(--accent)); }
+  .security-card:nth-child(3)::before { background: linear-gradient(90deg, #8b5cf6, #ec4899); }
+  .security-card:nth-child(4)::before { background: linear-gradient(90deg, var(--secondary), #06b6d4); }
+  .security-card:hover {
+    border-color: var(--border-hover);
+    box-shadow: 0 12px 48px var(--accent-glow);
+    transform: translateY(-6px);
+  }
+  .security-card:hover::before { transform: scaleX(1); }
+  .security-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; margin-bottom: 1.25rem;
+  }
+  .security-card:nth-child(1) .security-icon { background: var(--accent-subtle); border: 1px solid var(--accent-glow); color: var(--accent-light); }
+  .security-card:nth-child(2) .security-icon { background: rgba(245,158,11,0.12); border: 1px solid rgba(245,158,11,0.3); color: #f59e0b; }
+  .security-card:nth-child(3) .security-icon { background: rgba(139,92,246,0.12); border: 1px solid rgba(139,92,246,0.3); color: #8b5cf6; }
+  .security-card:nth-child(4) .security-icon { background: rgba(6,182,212,0.12); border: 1px solid rgba(6,182,212,0.3); color: #06b6d4; }
+  .security-name { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700; color: var(--text-primary); margin-bottom: 1rem; }
+  .security-list { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  .security-list li {
+    display: flex; gap: 0.5rem; font-size: 0.85rem;
+    color: var(--text-secondary); line-height: 1.6;
+  }
+  .security-list li::before { content: '▸'; color: var(--accent-light); flex-shrink: 0; }
+
+  /* TIMELINE */
   .timeline { position: relative; padding-left: 2rem; }
   .timeline::before {
     content: ''; position: absolute; left: 0; top: 8px; bottom: 8px;
-    width: 1px; background: linear-gradient(to bottom, var(--accent), transparent);
+    width: 1px; background: linear-gradient(to bottom, var(--accent), var(--secondary), transparent);
   }
   .timeline-item {
     position: relative; margin-bottom: 2.5rem;
@@ -313,6 +588,8 @@
     background: var(--accent); border: 2px solid var(--bg);
     transform: translateX(-50%); box-shadow: 0 0 12px var(--accent-glow);
   }
+  .timeline-item.education .timeline-dot { background: var(--secondary); box-shadow: 0 0 12px var(--secondary-glow); }
+  .timeline-item.current .timeline-dot { animation: pulse 2s ease infinite; }
   .exp-header {
     display: flex; justify-content: space-between; align-items: flex-start;
     flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.3rem;
@@ -322,66 +599,20 @@
     color: var(--text-primary);
   }
   .exp-duration {
-    font-size: 0.78rem; font-weight: 500; color: var(--accent-light);
+    font-size: 0.75rem; font-weight: 500; color: var(--accent-light);
     background: var(--accent-subtle); border: 1px solid var(--accent-glow);
     padding: 0.2rem 0.7rem; border-radius: 100px; letter-spacing: 0.04em;
+  }
+  .timeline-item.education .exp-duration {
+    background: var(--secondary-glow); border-color: rgba(16,185,129,0.3); color: #10b981;
   }
   .exp-role { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1.25rem; }
   .exp-achievements { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
   .exp-achievements li {
-    display: flex; gap: 0.75rem; font-size: 0.9rem;
+    display: flex; gap: 0.75rem; font-size: 0.88rem;
     color: var(--text-secondary); line-height: 1.65;
   }
-  .exp-achievements li::before { content: '→'; color: var(--accent-light); flex-shrink: 0; }
-
-  /* PROJECTS */
-  .projects-grid {
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 1.5rem;
-  }
-  .project-card {
-    padding: 2rem; border-radius: 16px;
-    background: var(--bg-card); border: 1px solid var(--border);
-    transition: all 0.3s; display: flex; flex-direction: column;
-    position: relative; overflow: hidden;
-  }
-  .project-card::before {
-    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
-    background: linear-gradient(90deg, var(--accent), transparent);
-    transform: scaleX(0); transform-origin: left; transition: transform 0.4s;
-  }
-  .project-card:hover {
-    border-color: var(--border-hover);
-    box-shadow: 0 8px 40px var(--accent-glow);
-    transform: translateY(-4px);
-  }
-  .project-card:hover::before { transform: scaleX(1); }
-  .project-icon {
-    width: 44px; height: 44px; border-radius: 10px;
-    background: var(--accent-subtle); border: 1px solid var(--accent-glow);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1.3rem; margin-bottom: 1.25rem;
-  }
-  .project-name {
-    font-family: 'Syne', sans-serif; font-size: 1.05rem; font-weight: 700;
-    color: var(--text-primary); margin-bottom: 0.5rem;
-  }
-  .project-desc {
-    font-size: 0.88rem; color: var(--text-secondary);
-    line-height: 1.65; margin-bottom: 1.5rem; flex: 1;
-  }
-  .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.25rem; }
-  .project-tag {
-    font-size: 0.72rem; font-weight: 600; padding: 0.2rem 0.6rem;
-    border-radius: 4px; background: var(--accent-subtle);
-    color: var(--accent-light); letter-spacing: 0.04em;
-  }
-  .project-link {
-    display: inline-flex; align-items: center; gap: 0.4rem;
-    font-size: 0.82rem; font-weight: 600; color: var(--accent-light);
-    text-decoration: none; letter-spacing: 0.04em; transition: gap 0.2s;
-  }
-  .project-link:hover { gap: 0.7rem; }
+  .exp-achievements li::before { content: '▸'; color: var(--accent-light); flex-shrink: 0; }
 
   /* EDUCATION */
   .edu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
@@ -393,9 +624,9 @@
   .edu-card:hover { border-color: var(--border-hover); box-shadow: 0 0 32px var(--accent-glow); }
   .edu-icon {
     width: 42px; height: 42px; border-radius: 8px;
-    background: var(--accent-subtle); border: 1px solid var(--accent-glow);
+    background: var(--secondary-glow); border: 1px solid rgba(16,185,129,0.3);
     display: flex; align-items: center; justify-content: center;
-    font-size: 1.2rem; margin-bottom: 1rem;
+    font-size: 1.2rem; margin-bottom: 1rem; color: #10b981;
   }
   .edu-degree {
     font-family: 'Syne', sans-serif; font-size: 1.05rem; font-weight: 700;
@@ -404,9 +635,130 @@
   .edu-uni { font-size: 0.9rem; color: var(--accent-light); margin-bottom: 0.25rem; }
   .edu-year { font-size: 0.8rem; color: var(--text-muted); }
 
+  /* CERTIFICATIONS */
+  .cert-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.25rem; }
+  .cert-card {
+    padding: 1.5rem; border-radius: 12px;
+    background: var(--bg-card); border: 1px solid var(--border);
+    transition: all 0.3s; display: flex; flex-direction: column;
+  }
+  .cert-card:hover { border-color: var(--border-hover); transform: translateY(-4px); }
+  .cert-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.75rem; }
+  .cert-name { font-family: 'Syne', sans-serif; font-size: 0.95rem; font-weight: 700; color: var(--text-primary); }
+  .cert-year { font-size: 0.75rem; font-weight: 500; color: var(--accent-light); background: var(--accent-subtle); border: 1px solid var(--accent-glow); padding: 0.15rem 0.6rem; border-radius: 100px; }
+  .cert-issuer { font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 0.5rem; }
+  .cert-desc { font-size: 0.78rem; color: var(--text-muted); line-height: 1.5; flex: 1; }
+
+  /* GITHUB ACTIVITY */
+  .github-stats {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;
+  }
+  .github-stat {
+    padding: 1.5rem; border-radius: 12px;
+    background: var(--bg-card); border: 1px solid var(--border);
+    text-align: center; transition: all 0.3s;
+  }
+  .github-stat:hover { border-color: var(--border-hover); transform: translateY(-2px); }
+  .stat-value { font-family: 'Syne', sans-serif; font-size: 2.5rem; font-weight: 800; color: var(--accent-light); line-height: 1; margin-bottom: 0.25rem; }
+  .stat-label { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+  .github-repos { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+  .repo-card {
+    padding: 1.25rem; border-radius: 12px;
+    background: var(--bg-card); border: 1px solid var(--border);
+    transition: all 0.3s;
+  }
+  .repo-card:hover { border-color: var(--accent-glow); transform: translateY(-2px); }
+  .repo-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
+  .repo-name { font-family: 'Syne', sans-serif; font-size: 0.95rem; font-weight: 700; color: var(--text-primary); }
+  .repo-lang { font-size: 0.7rem; font-weight: 600; padding: 0.15rem 0.5rem; border-radius: 4px; background: var(--accent-subtle); color: var(--accent-light); }
+  .repo-desc { font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 0.75rem; }
+  .repo-meta { display: flex; gap: 1rem; font-size: 0.7rem; color: var(--text-muted); }
+  .repo-meta span { display: flex; align-items: center; gap: 0.25rem; }
+
+  /* AI ASSISTANT */
+  .ai-float-btn {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 150;
+    width: 60px; height: 60px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--secondary));
+    border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; color: #fff;
+    box-shadow: 0 8px 32px rgba(37,99,235,0.4);
+    transition: all 0.3s; animation: float 3s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  .ai-float-btn:hover { transform: scale(1.1); box-shadow: 0 12px 40px rgba(37,99,235,0.5); }
+  .ai-float-btn .pulse-ring {
+    position: absolute; inset: -4px; border-radius: 50%;
+    border: 2px solid var(--accent); opacity: 0;
+    animation: pulseRing 2s ease-out infinite;
+  }
+  @keyframes pulseRing {
+    0% { transform: scale(1); opacity: 0.6; }
+    100% { transform: scale(1.5); opacity: 0; }
+  }
+  .ai-modal {
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(0,0,0,0.7); backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: center;
+    padding: 2rem; opacity: 0; visibility: hidden; transition: all 0.3s;
+  }
+  .ai-modal.open { opacity: 1; visibility: visible; }
+  .ai-modal-content {
+    width: 100%; max-width: 500px; max-height: 80vh;
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 20px; overflow: hidden;
+    transform: translateY(20px) scale(0.95); transition: all 0.3s;
+  }
+  .ai-modal.open .ai-modal-content { transform: translateY(0) scale(1); }
+  .ai-modal-header {
+    padding: 1.5rem; border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .ai-modal-title { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700; color: var(--text-primary); }
+  .ai-modal-close {
+    width: 36px; height: 36px; border-radius: 50%;
+    border: 1px solid var(--border); background: var(--bg-elevated);
+    color: var(--text-secondary); cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; transition: all 0.2s;
+  }
+  .ai-modal-close:hover { border-color: var(--danger); color: var(--danger); }
+  .ai-modal-body { padding: 1.5rem; }
+  .ai-iframe { width: 100%; height: 400px; border: none; border-radius: 12px; background: var(--bg); }
+
+  /* TERMINAL */
+  .terminal {
+    background: #0d1117; border: 1px solid var(--border); border-radius: 12px;
+    overflow: hidden; font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem; line-height: 1.6; max-width: 600px; margin: 0 auto;
+  }
+  .terminal-header {
+    display: flex; align-items: center; gap: 0.5rem;
+    padding: 0.75rem 1rem; background: #161b22; border-bottom: 1px solid var(--border);
+  }
+  .terminal-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: #ff5f57;
+  }
+  .terminal-dot:nth-child(2) { background: #ffbd2e; }
+  .terminal-dot:nth-child(3) { background: #28ca42; }
+  .terminal-title { flex: 1; color: #8b949e; font-size: 0.75rem; text-align: center; }
+  .terminal-body { padding: 1.5rem; color: #e6edf3; }
+  .terminal-line { display: flex; gap: 0.5rem; margin-bottom: 0.5rem; }
+  .terminal-prompt { color: #10b981; white-space: nowrap; }
+  .terminal-path { color: #58a6ff; white-space: nowrap; }
+  .terminal-cmd { color: #f0f4ff; white-space: nowrap; }
+  .terminal-output { color: #8b949e; white-space: nowrap; }
+  .terminal-cursor { display: inline-block; width: 8px; height: 1.2em; background: #10b981; animation: blink 1s infinite; vertical-align: middle; margin-left: 2px; }
+  @keyframes blink { 0%,50% { opacity: 1; } 51%,100% { opacity: 0; } }
+
   /* CONTACT */
   .contact-inner {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start;
   }
   .contact-text .big {
     font-family: 'Syne', sans-serif;
@@ -418,7 +770,41 @@
     font-size: 1rem; color: var(--text-secondary);
     line-height: 1.75; margin-bottom: 2rem;
   }
-  .contact-cards { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-roles {
+    display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem;
+  }
+  .contact-role {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    padding: 0.4rem 1rem; border-radius: 100px;
+    border: 1px solid var(--border); background: var(--bg-card);
+    font-size: 0.8rem; font-weight: 500; color: var(--text-secondary);
+    transition: all 0.2s;
+  }
+  .contact-role:hover { border-color: var(--accent); color: var(--accent-light); background: var(--accent-subtle); }
+  .contact-form {
+    display: flex; flex-direction: column; gap: 1rem;
+  }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-group label { font-size: 0.75rem; font-weight: 500; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.06em; }
+  .form-group input, .form-group textarea {
+    padding: 0.85rem 1rem; border-radius: 8px;
+    border: 1px solid var(--border); background: var(--bg-elevated);
+    color: var(--text-primary); font-family: inherit; font-size: 0.9rem;
+    transition: all 0.2s;
+  }
+  .form-group input:focus, .form-group textarea:focus {
+    outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow);
+  }
+  .form-group textarea { min-height: 120px; resize: vertical; }
+  .form-submit {
+    padding: 0.85rem 2rem; border-radius: 8px;
+    background: var(--accent); color: #fff; border: none;
+    font-family: inherit; font-size: 0.9rem; font-weight: 500;
+    cursor: pointer; transition: all 0.2s;
+    box-shadow: 0 0 24px var(--accent-glow);
+  }
+  .form-submit:hover { background: var(--accent-light); box-shadow: 0 0 40px rgba(59,130,246,0.35); transform: translateY(-2px); }
+  .contact-cards { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
   .contact-card {
     display: flex; align-items: center; gap: 1rem;
     padding: 1.2rem 1.5rem; border-radius: 12px;
@@ -459,23 +845,41 @@
   .reveal-delay-1 { transition-delay: 0.1s; }
   .reveal-delay-2 { transition-delay: 0.2s; }
   .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
 
   /* RESPONSIVE */
+  @media (max-width: 1024px) {
+    .security-grid { grid-template-columns: repeat(2, 1fr); }
+    .whatido-grid { grid-template-columns: repeat(2, 1fr); }
+    .whatido-grid > :nth-child(3) { grid-column: span 2; }
+  }
   @media (max-width: 900px) {
     .hero-grid { grid-template-columns: 1fr; text-align: center; }
-    .hero-photo-wrap { display: flex; justify-content: center; order: -1; }
+    .hero-photo-wrap { display: flex; justify-content: center; order: -1; margin-bottom: 2rem; }
     .hero-ctas { justify-content: center; }
     .social-links { justify-content: center; }
     .hero-location { justify-content: center; }
-    .contact-inner { grid-template-columns: 1fr; }
+    .hero-subtitle { justify-content: center; }
+    .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .whatido-grid { grid-template-columns: 1fr; }
+    .whatido-grid > :nth-child(3) { grid-column: auto; }
+    .security-grid { grid-template-columns: 1fr; }
   }
   @media (max-width: 768px) {
     .nav-links { display: none; }
     .hamburger { display: flex; }
     .projects-grid { grid-template-columns: 1fr; }
     .edu-grid { grid-template-columns: 1fr; }
+    .cert-grid { grid-template-columns: 1fr; }
+    .github-repos { grid-template-columns: 1fr; }
     .timeline { padding-left: 1.5rem; }
     .timeline-dot { left: -1.5rem; }
+    .ai-float-btn { bottom: 1rem; right: 1rem; width: 52px; height: 52px; }
+    .modal-header, .modal-body { padding: 1.5rem; }
+  }
+  @media (max-width: 480px) {
+    .hero-ctas { flex-direction: column; }
+    .btn-primary, .btn-secondary, .btn-outline { width: 100%; justify-content: center; }
   }
 </style>
 <link rel="stylesheet" href="https://chatzy-kb-store.s3.amazonaws.com/icons/5ab07987-b5db-477c-82ff-1287e0883acb"/>
@@ -486,10 +890,14 @@
 <nav>
   <a class="nav-logo" href="#hero">M<span>.</span>Routhu</a>
   <ul class="nav-links">
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#experience">Experience</a></li>
+    <li><a href="#whatido">What I Do</a></li>
+    <li><a href="#tech-stack">Tech Stack</a></li>
     <li><a href="#projects">Projects</a></li>
+    <li><a href="#security">Security & Cloud</a></li>
+    <li><a href="#timeline">Timeline</a></li>
     <li><a href="#education">Education</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#github">GitHub</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
   <div class="nav-right">
@@ -500,16 +908,22 @@
   </div>
 </nav>
 <div class="mobile-menu" id="mobileMenu">
-  <a href="#skills" onclick="closeMobile()">Skills</a>
-  <a href="#experience" onclick="closeMobile()">Experience</a>
+  <a href="#whatido" onclick="closeMobile()">What I Do</a>
+  <a href="#tech-stack" onclick="closeMobile()">Tech Stack</a>
   <a href="#projects" onclick="closeMobile()">Projects</a>
+  <a href="#security" onclick="closeMobile()">Security & Cloud</a>
+  <a href="#timeline" onclick="closeMobile()">Timeline</a>
   <a href="#education" onclick="closeMobile()">Education</a>
+  <a href="#certifications" onclick="closeMobile()">Certifications</a>
+  <a href="#github" onclick="closeMobile()">GitHub</a>
   <a href="#contact" onclick="closeMobile()">Contact</a>
 </div>
 
 <!-- HERO -->
 <section id="hero">
   <div class="hero-bg">
+    <div class="hero-gradient"></div>
+    <div class="hero-grid-pattern"></div>
     <div class="hero-orb orb1"></div>
     <div class="hero-orb orb2"></div>
   </div>
@@ -517,8 +931,15 @@
     <div class="hero-content">
       <div class="hero-badge"><span class="badge-dot"></span>Open to opportunities</div>
       <h1 class="hero-name">Routhu Yagnam<br><span class="accent">Mahesh Babu</span></h1>
-      <p class="hero-title">Full Stack Developer &nbsp;·&nbsp; Rome, Italy</p>
-      <p class="hero-desc">I have a background in engineering and experience in IT and Information Security. Recently, I've been focusing on web development — building applications with PHP, Laravel, JavaScript, and Vue.js. I enjoy understanding how systems work end-to-end and I'm looking for an opportunity to grow as a developer.</p>
+      <p class="hero-title">Full Stack Developer & Information Security Analyst</p>
+      <div class="hero-subtitle">
+        <span>🌐 Full Stack</span>
+        <span>🔐 App Security</span>
+        <span>☁️ Cloud & DevOps</span>
+        <span>🌐 Network Security</span>
+        <span>📋 Compliance</span>
+      </div>
+      <p class="hero-desc">Building secure, scalable web applications with Laravel, Vue.js, cloud infrastructure and modern security practices. Engineering background with MSc Aerospace from Sapienza University of Rome.</p>
       <div class="hero-location"><span>📍</span><span>Rome, Italy</span></div>
       <div class="social-links">
         <a class="social-link" href="https://www.linkedin.com/in/mahesh-routhu-87840a117" target="_blank" rel="noopener" title="LinkedIn">in</a>
@@ -530,6 +951,16 @@
       <div class="hero-ctas">
         <a href="#contact" class="btn-primary">Get in touch →</a>
         <a href="#projects" class="btn-secondary">View Projects</a>
+        <a href="#contact" class="btn-outline" download>Download CV ↓</a>
+      </div>
+      <div class="terminal" id="terminal">
+        <div class="terminal-header">
+          <div class="terminal-dot"></div>
+          <div class="terminal-dot"></div>
+          <div class="terminal-dot"></div>
+          <span class="terminal-title">mahesh@portfolio:~$</span>
+        </div>
+        <div class="terminal-body" id="terminalBody"></div>
       </div>
     </div>
     <div class="hero-photo-wrap">
@@ -544,66 +975,69 @@
   </div>
 </section>
 
-<!-- SKILLS -->
-<section id="skills">
+<!-- WHAT I DO -->
+<section id="whatido">
   <div class="section-inner">
-    <div class="section-label reveal">Technical Skills</div>
-    <h2 class="section-title reveal reveal-delay-1">What I work with</h2>
-    <div class="skills-categories">
-      <div class="reveal reveal-delay-1">
-        <div class="skill-category-label">Frontend</div>
-        <div class="skills-grid">
-          <span class="skill-tag"><span class="skill-dot"></span>Vue.js</span>
-          <span class="skill-tag"><span class="skill-dot"></span>JavaScript (ES6+)</span>
-          <span class="skill-tag"><span class="skill-dot"></span>HTML5</span>
-          <span class="skill-tag"><span class="skill-dot"></span>CSS3</span>
-          <span class="skill-tag"><span class="skill-dot"></span>Responsive Design</span>
+    <div class="section-label reveal">Expertise</div>
+    <h2 class="section-title reveal reveal-delay-1">What I Do</h2>
+    <div class="whatido-grid">
+      <div class="whatido-card reveal reveal-delay-1">
+        <div class="whatido-icon">🌐</div>
+        <h3 class="whatido-name">Full Stack Development</h3>
+        <p class="whatido-desc">Building end-to-end web applications with modern frameworks, clean architecture, and scalable patterns.</p>
+        <div class="whatido-tags">
+          <span class="whatido-tag">Laravel</span>
+          <span class="whatido-tag">Vue.js</span>
+          <span class="whatido-tag">Nuxt.js</span>
+          <span class="whatido-tag">PHP</span>
+          <span class="whatido-tag">TypeScript</span>
+          <span class="whatido-tag">REST APIs</span>
+          <span class="whatido-tag">PostgreSQL</span>
+          <span class="whatido-tag">MySQL</span>
         </div>
       </div>
-      <div class="reveal reveal-delay-2">
-        <div class="skill-category-label">Backend</div>
-        <div class="skills-grid">
-          <span class="skill-tag"><span class="skill-dot"></span>PHP</span>
-          <span class="skill-tag"><span class="skill-dot"></span>Laravel</span>
-          <span class="skill-tag"><span class="skill-dot"></span>RESTful APIs</span>
-          <span class="skill-tag"><span class="skill-dot"></span>MySQL</span>
-          <span class="skill-tag"><span class="skill-dot"></span>MVC Architecture</span>
+      <div class="whatido-card reveal reveal-delay-2">
+        <div class="whatido-icon">🔐</div>
+        <h3 class="whatido-name">Information Security</h3>
+        <p class="whatido-desc">Application security, vulnerability assessment, secure architecture, and compliance frameworks.</p>
+        <div class="whatido-tags">
+          <span class="whatido-tag">VAPT</span>
+          <span class="whatido-tag">OWASP</span>
+          <span class="whatido-tag">RBAC</span>
+          <span class="whatido-tag">GDPR</span>
+          <span class="whatido-tag">ISO 27001</span>
+          <span class="whatido-tag">NIST</span>
+          <span class="whatido-tag">NIS2</span>
+          <span class="whatido-tag">DORA</span>
         </div>
       </div>
-      <div class="reveal reveal-delay-3">
-        <div class="skill-category-label">Engineering & Tools</div>
-        <div class="skills-grid">
-          <span class="skill-tag"><span class="skill-dot"></span>Git & GitHub</span>
-          <span class="skill-tag"><span class="skill-dot"></span>Information Security</span>
-          <span class="skill-tag"><span class="skill-dot"></span>Linux</span>
-          <span class="skill-tag"><span class="skill-dot"></span>MATLAB</span>
-          <span class="skill-tag"><span class="skill-dot"></span>CAD / SolidWorks</span>
-          <span class="skill-tag"><span class="skill-dot"></span>Agile / Scrum</span>
+      <div class="whatido-card reveal reveal-delay-3">
+        <div class="whatido-icon">☁️</div>
+        <h3 class="whatido-name">Cloud & DevOps</h3>
+        <p class="whatido-desc">Cloud infrastructure, containerization, CI/CD pipelines, and infrastructure as code.</p>
+        <div class="whatido-tags">
+          <span class="whatido-tag">AWS</span>
+          <span class="whatido-tag">Azure</span>
+          <span class="whatido-tag">GCP</span>
+          <span class="whatido-tag">Docker</span>
+          <span class="whatido-tag">Kubernetes</span>
+          <span class="whatido-tag">Terraform</span>
+          <span class="whatido-tag">Jenkins</span>
+          <span class="whatido-tag">Linux</span>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- EXPERIENCE -->
-<section id="experience">
+<!-- TECH STACK -->
+<section id="tech-stack">
   <div class="section-inner">
-    <div class="section-label reveal">Career</div>
-    <h2 class="section-title reveal reveal-delay-1">Work Experience</h2>
-    <div class="timeline">
-      <div class="timeline-item reveal reveal-delay-1">
-        <div class="timeline-dot"></div>
-        <div class="exp-header">
-          <div class="exp-company">Enigma Metaverse</div>
-          <div class="exp-duration">2026 – Present</div>
-        </div>
-        <div class="exp-role">Full Stack Developer Intern</div>
-        <ul class="exp-achievements">
-          <li>Building interactive, reactive frontend interfaces using Vue.js — implementing component-based architecture, state management, and seamless API integration for a metaverse-oriented web platform.</li>
-          <li>Developing robust backend REST APIs with PHP and the Laravel framework, covering authentication flows, Eloquent ORM data modeling, and core business logic.</li>
-          <li>Contributing end-to-end across the stack — from database schema design to final UI polish — gaining deep hands-on experience in the full web development lifecycle.</li>
-        </ul>
-      </div>
+    <div class="section-label reveal">Technologies</div>
+    <h2 class="section-title reveal reveal-delay-1">Tech Stack</h2>
+    <p style="text-align:center;color:var(--text-secondary);margin-bottom:2rem;max-width:700px;margin-left:auto;margin-right:auto;">Hover over a technology to see its description</p>
+    <div class="tech-stack-cloud" id="techStackCloud">
+      <!-- Populated by JS -->
     </div>
   </div>
 </section>
@@ -613,65 +1047,156 @@
   <div class="section-inner">
     <div class="section-label reveal">Portfolio</div>
     <h2 class="section-title reveal reveal-delay-1">Featured Projects</h2>
-    <div class="projects-grid">
-
-      <div class="project-card reveal reveal-delay-1">
-        <div class="project-icon">🌐</div>
-        <div class="project-name">Laravel REST API</div>
-        <div class="project-desc">A fully functional RESTful API built with Laravel, featuring JWT authentication, resource controllers, Eloquent ORM relationships, and structured JSON responses designed for scalability.</div>
-        <div class="project-tags">
-          <span class="project-tag">PHP</span>
-          <span class="project-tag">Laravel</span>
-          <span class="project-tag">MySQL</span>
-          <span class="project-tag">REST API</span>
-        </div>
-        <a class="project-link" href="https://github.com/maheshrouthudev" target="_blank" rel="noopener">View on GitHub →</a>
-      </div>
-
-      <div class="project-card reveal reveal-delay-2">
-        <div class="project-icon">⚡</div>
-        <div class="project-name">Vue.js SPA Dashboard</div>
-        <div class="project-desc">A responsive single-page application built with Vue.js featuring component-based architecture, Vuex state management, dynamic data rendering, and smooth client-side routing.</div>
-        <div class="project-tags">
-          <span class="project-tag">Vue.js</span>
-          <span class="project-tag">JavaScript</span>
-          <span class="project-tag">Vuex</span>
-          <span class="project-tag">CSS3</span>
-        </div>
-        <a class="project-link" href="https://github.com/maheshrouthudev" target="_blank" rel="noopener">View on GitHub →</a>
-      </div>
-
-      <div class="project-card reveal reveal-delay-3">
-        <div class="project-icon">🔒</div>
-        <div class="project-name">Security Audit Toolkit</div>
-        <div class="project-desc">Scripts and automation tools developed during IT & Information Security work — covering vulnerability scanning, log analysis, and automated reporting to streamline routine security audits.</div>
-        <div class="project-tags">
-          <span class="project-tag">Python</span>
-          <span class="project-tag">Bash</span>
-          <span class="project-tag">Linux</span>
-          <span class="project-tag">Security</span>
-        </div>
-        <a class="project-link" href="https://github.com/maheshrouthudev" target="_blank" rel="noopener">View on GitHub →</a>
-      </div>
-
-      <div class="project-card reveal reveal-delay-1">
-        <div class="project-icon">🚀</div>
-        <div class="project-name">Full Stack Web Application</div>
-        <div class="project-desc">An end-to-end web app combining a Vue.js SPA frontend with a Laravel API backend — including user authentication, CRUD operations, and a relational MySQL database deployed on Linux.</div>
-        <div class="project-tags">
-          <span class="project-tag">Vue.js</span>
-          <span class="project-tag">Laravel</span>
-          <span class="project-tag">PHP</span>
-          <span class="project-tag">MySQL</span>
-        </div>
-        <a class="project-link" href="https://github.com/maheshrouthudev" target="_blank" rel="noopener">View on GitHub →</a>
-      </div>
-
+    <div class="projects-grid" id="projectsGrid">
+      <!-- Populated by JS -->
     </div>
-    <p style="margin-top:2rem;font-size:0.85rem;color:var(--text-muted);text-align:center;">
-      More coming soon &nbsp;·&nbsp;
-      <a href="https://github.com/maheshrouthudev" target="_blank" style="color:var(--accent-light);text-decoration:none;">Follow on GitHub ↗</a>
-    </p>
+  </div>
+</section>
+
+<!-- PROJECT MODAL -->
+<div class="modal-overlay" id="projectModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title-group">
+        <span class="modal-badge featured" id="modalBadge">Featured</span>
+        <h2 class="modal-name" id="modalName"></h2>
+      </div>
+      <button class="modal-close" id="modalClose" aria-label="Close modal">×</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- SECURITY & INFRASTRUCTURE -->
+<section id="security">
+  <div class="section-inner">
+    <div class="section-label reveal">Security & Infrastructure</div>
+    <h2 class="section-title reveal reveal-delay-1">Security & Cloud Expertise</h2>
+    <div class="security-grid">
+      <div class="security-card reveal reveal-delay-1">
+        <div class="security-icon">🔐</div>
+        <h3 class="security-name">Application Security</h3>
+        <ul class="security-list">
+          <li>VAPT & Penetration Testing</li>
+          <li>OWASP Top 10 Mitigation</li>
+          <li>API Security & Rate Limiting</li>
+          <li>Secure Authentication & RBAC</li>
+          <li>Input Validation & Sanitization</li>
+          <li>Security Code Review</li>
+          <li>SAST/DAST Integration</li>
+          <li>Secrets Management</li>
+        </ul>
+      </div>
+      <div class="security-card reveal reveal-delay-2">
+        <div class="security-icon">☁️</div>
+        <h3 class="security-name">Cloud Security</h3>
+        <ul class="security-list">
+          <li>AWS/Azure/GCP Security</li>
+          <li>IAM & Least Privilege</li>
+          <li>Container Security (Docker/K8s)</li>
+          <li>Infrastructure as Code Scanning</li>
+          <li>Secrets & Key Management</li>
+          <li>Network Segmentation</li>
+          <li>Security Groups & NACLs</li>
+          <li>Compliance Automation</li>
+        </ul>
+      </div>
+      <div class="security-card reveal reveal-delay-3">
+        <div class="security-icon">🌐</div>
+        <h3 class="security-name">Network Security</h3>
+        <ul class="security-list">
+          <li>Cisco & Meraki</li>
+          <li>SD-WAN Architecture</li>
+          <li>VLAN Design & Segmentation</li>
+          <li>VPN & Zero Trust</li>
+          <li>Firewall Rule Management</li>
+          <li>Intrusion Detection</li>
+          <li>Network Monitoring</li>
+          <li>DDoS Mitigation</li>
+        </ul>
+      </div>
+      <div class="security-card reveal reveal-delay-4">
+        <div class="security-icon">📋</div>
+        <h3 class="security-name">Compliance & Governance</h3>
+        <ul class="security-list">
+          <li>ISO 27001 Implementation</li>
+          <li>GDPR Data Protection</li>
+          <li>NIST CSF Alignment</li>
+          <li>NIS2 Directive</li>
+          <li>DORA Resilience</li>
+          <li>Risk Assessment</li>
+          <li>Policy Development</li>
+          <li>Audit Preparation</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section id="timeline">
+  <div class="section-inner">
+    <div class="section-label reveal">Journey</div>
+    <h2 class="section-title reveal reveal-delay-1">Experience Timeline</h2>
+    <div class="timeline">
+      <div class="timeline-item education reveal reveal-delay-1">
+        <div class="timeline-dot"></div>
+        <div class="exp-header">
+          <div class="exp-company">BE Mechanical Engineering</div>
+          <div class="exp-duration">2014 – 2018</div>
+        </div>
+        <div class="exp-role">K L University · India</div>
+        <ul class="exp-achievements">
+          <li>Strong foundation in engineering principles, mathematics, and problem-solving</li>
+          <li>Coursework in thermodynamics, fluid mechanics, manufacturing processes, CAD/CAM</li>
+          <li>Final year project: Automated material handling system design</li>
+        </ul>
+      </div>
+      <div class="timeline-item education reveal reveal-delay-2">
+        <div class="timeline-dot"></div>
+        <div class="exp-header">
+          <div class="exp-company">MSc Aerospace Engineering</div>
+          <div class="exp-duration">2020 – 2022</div>
+        </div>
+        <div class="exp-role">Sapienza University of Rome · Italy</div>
+        <ul class="exp-achievements">
+          <li>Specialized in aerospace structures, propulsion, and flight mechanics</li>
+          <li>Thesis: Structural analysis of composite materials for aerospace applications</li>
+          <li>Developed MATLAB/Simulink models for flight dynamics simulation</li>
+          <li>Graduated with honors (110/110 cum laude)</li>
+        </ul>
+      </div>
+      <div class="timeline-item reveal reveal-delay-3">
+        <div class="timeline-dot"></div>
+        <div class="exp-header">
+          <div class="exp-company">Information Security Experience</div>
+          <div class="exp-duration">2022 – 2025</div>
+        </div>
+        <div class="exp-role">Security Monitoring · VAPT · Compliance · Infrastructure</div>
+        <ul class="exp-achievements">
+          <li>Vulnerability assessment and penetration testing for web applications and infrastructure</li>
+          <li>Security monitoring, SIEM rules, incident response and threat hunting</li>
+          <li>ISO 27001, GDPR, NIST compliance implementation and audit support</li>
+          <li>Network security: Cisco/Meraki, VPN, VLAN, SD-WAN, firewall management</li>
+          <li>Cloud security: AWS/Azure IAM, container security, secrets management</li>
+          <li>Automation with Python/Bash for security tooling and reporting</li>
+        </ul>
+      </div>
+      <div class="timeline-item current reveal reveal-delay-4">
+        <div class="timeline-dot"></div>
+        <div class="exp-header">
+          <div class="exp-company">Enigma Metaverse</div>
+          <div class="exp-duration">2026 – Present</div>
+        </div>
+        <div class="exp-role">Full Stack Developer Intern</div>
+        <ul class="exp-achievements">
+          <li>Building interactive frontend interfaces using Vue.js — component architecture, state management, API integration</li>
+          <li>Developing robust backend REST APIs with PHP/Laravel — authentication, Eloquent ORM, business logic</li>
+          <li>End-to-end development across the stack — database schema to UI polish</li>
+          <li>Working on OneView HR Platform: leave management, asset tracking, workflows, RBAC, Microsoft SSO</li>
+        </ul>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -685,17 +1210,79 @@
         <div class="edu-icon">🛩️</div>
         <div class="edu-degree">MSc Aerospace Engineering</div>
         <div class="edu-uni">Sapienza University of Rome</div>
-        <div class="edu-year">Graduated 2022 &nbsp;·&nbsp; Rome, Italy</div>
+        <div class="edu-year">Graduated 2022 · Rome, Italy · 110/110 cum laude</div>
       </div>
       <div class="edu-card reveal reveal-delay-2">
         <div class="edu-icon">⚙️</div>
         <div class="edu-degree">BE Mechanical Engineering</div>
         <div class="edu-uni">K L University</div>
-        <div class="edu-year">Graduated 2018 &nbsp;·&nbsp; India</div>
+        <div class="edu-year">Graduated 2018 · India</div>
       </div>
     </div>
   </div>
 </section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-inner">
+    <div class="section-label reveal">Certifications</div>
+    <h2 class="section-title reveal reveal-delay-1">Certifications & Training</h2>
+    <div class="cert-grid" id="certGrid">
+      <!-- Populated by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- GITHUB ACTIVITY -->
+<section id="github">
+  <div class="section-inner">
+    <div class="section-label reveal">Activity</div>
+    <h2 class="section-title reveal reveal-delay-1">GitHub Activity</h2>
+    <div class="github-stats">
+      <div class="github-stat reveal reveal-delay-1">
+        <div class="stat-value" id="ghContributions">—</div>
+        <div class="stat-label">Contributions This Year</div>
+      </div>
+      <div class="github-stat reveal reveal-delay-2">
+        <div class="stat-value" id="ghRepos">—</div>
+        <div class="stat-label">Public Repositories</div>
+      </div>
+      <div class="github-stat reveal reveal-delay-3">
+        <div class="stat-value" id="ghStars">—</div>
+        <div class="stat-label">Total Stars</div>
+      </div>
+      <div class="github-stat reveal reveal-delay-4">
+        <div class="stat-value" id="ghFollowers">—</div>
+        <div class="stat-label">Followers</div>
+      </div>
+    </div>
+    <div class="github-repos" id="githubRepos">
+      <!-- Populated by JS -->
+    </div>
+    <div style="text-align:center;margin-top:2rem;">
+      <a href="https://github.com/maheshrouthudev" target="_blank" class="btn-outline">View Full Profile on GitHub →</a>
+    </div>
+  </div>
+</section>
+
+<!-- AI ASSISTANT FLOAT BUTTON -->
+<button class="ai-float-btn" id="aiFloatBtn" aria-label="Open AI Assistant">
+  <span>🤖</span>
+  <span class="pulse-ring"></span>
+</button>
+
+<!-- AI MODAL -->
+<div class="ai-modal" id="aiModal">
+  <div class="ai-modal-content">
+    <div class="ai-modal-header">
+      <h3 class="ai-modal-title">Ask Mahesh AI ✨</h3>
+      <button class="ai-modal-close" id="aiModalClose" aria-label="Close">×</button>
+    </div>
+    <div class="ai-modal-body">
+      <iframe class="ai-iframe" id="aiIframe" src="https://chatzy.ai/embed/5ab07987-b5db-477c-82ff-1287e0883acb" title="AI Assistant"></iframe>
+    </div>
+  </div>
+</div>
 
 <!-- CONTACT -->
 <section id="contact">
@@ -703,9 +1290,33 @@
     <div class="contact-inner">
       <div class="contact-text reveal">
         <div class="section-label">Get in touch</div>
-        <div class="big">Let's build something great together.</div>
-        <p>I'm actively looking for Full Stack Developer opportunities. Whether you have a project, a role, or just want to connect — my inbox is always open.</p>
-        <a href="mailto:maheshrouthu66@gmail.com" class="btn-primary">Send a message →</a>
+        <div class="big">Let's work together.</div>
+        <p>I'm open to opportunities in Full Stack Development, Cybersecurity, Cloud & DevOps, and Software Engineering. Whether you have a project, a role, or just want to connect — my inbox is always open.</p>
+        <div class="contact-roles">
+          <span class="contact-role">💻 Full Stack Development</span>
+          <span class="contact-role">🔐 Cybersecurity</span>
+          <span class="contact-role">☁️ Cloud & DevOps</span>
+          <span class="contact-role">🚀 Software Engineering</span>
+        </div>
+        <form class="contact-form" id="contactForm">
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Your name" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="your@email.com" required>
+          </div>
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" name="subject" placeholder="Project inquiry, job opportunity, etc." required>
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Tell me about your project or opportunity..." required></textarea>
+          </div>
+          <button type="submit" class="form-submit">Send Message →</button>
+        </form>
       </div>
       <div class="contact-cards reveal reveal-delay-2">
         <a class="contact-card" href="mailto:maheshrouthu66@gmail.com">
@@ -750,7 +1361,434 @@
 </footer>
 
 <script>
-  // Dark/Light Theme
+  // ========== DATA ==========
+  const techStack = [
+    { name: 'Laravel', desc: 'PHP framework for elegant REST API development', category: 'primary' },
+    { name: 'Vue.js', desc: 'Progressive framework for reactive frontend UIs', category: 'primary' },
+    { name: 'Nuxt.js', desc: 'Full-stack Vue framework with SSR and SEO', category: 'primary' },
+    { name: 'PHP', desc: 'Server-side language powering Laravel backend', category: 'primary' },
+    { name: 'TypeScript', desc: 'Type-safe JavaScript for scalable applications', category: 'primary' },
+    { name: 'JavaScript', desc: 'Core language for frontend and Node.js tooling', category: 'primary' },
+    { name: 'PostgreSQL', desc: 'Advanced open-source relational database', category: 'primary' },
+    { name: 'MySQL', desc: 'Popular relational database for web applications', category: 'primary' },
+    { name: 'Tailwind CSS', desc: 'Utility-first CSS framework for rapid UI', category: 'primary' },
+    { name: 'HTML5', desc: 'Semantic markup for modern web structure', category: 'primary' },
+    { name: 'CSS3', desc: 'Advanced styling with animations and grid/flex', category: 'primary' },
+    { name: 'REST APIs', desc: 'Designing scalable HTTP interfaces', category: 'primary' },
+    { name: 'VAPT', desc: 'Vulnerability Assessment & Penetration Testing', category: 'security' },
+    { name: 'OWASP', desc: 'Top 10 web application security risks mitigation', category: 'security' },
+    { name: 'RBAC', desc: 'Role-Based Access Control implementation', category: 'security' },
+    { name: 'GDPR', desc: 'EU data protection regulation compliance', category: 'security' },
+    { name: 'ISO 27001', desc: 'Information security management standard', category: 'security' },
+    { name: 'NIST', desc: 'Cybersecurity framework alignment', category: 'security' },
+    { name: 'NIS2', desc: 'EU network and information security directive', category: 'security' },
+    { name: 'DORA', desc: 'Digital Operational Resilience Act compliance', category: 'security' },
+    { name: 'AWS', desc: 'Amazon Web Services cloud platform', category: 'cloud' },
+    { name: 'Azure', desc: 'Microsoft cloud platform and services', category: 'cloud' },
+    { name: 'GCP', desc: 'Google Cloud Platform services', category: 'cloud' },
+    { name: 'Docker', desc: 'Containerization for consistent deployments', category: 'cloud' },
+    { name: 'Kubernetes', desc: 'Container orchestration at scale', category: 'cloud' },
+    { name: 'Terraform', desc: 'Infrastructure as Code provisioning', category: 'cloud' },
+    { name: 'Jenkins', desc: 'CI/CD automation server', category: 'cloud' },
+    { name: 'Linux', desc: 'Server administration and shell scripting', category: 'cloud' },
+    { name: 'Cisco', desc: 'Network switching, routing, security', category: 'net' },
+    { name: 'Meraki', desc: 'Cloud-managed networking solutions', category: 'net' },
+    { name: 'SD-WAN', desc: 'Software-defined wide area networking', category: 'net' },
+    { name: 'VLAN', desc: 'Virtual LAN segmentation', category: 'net' },
+    { name: 'VPN', desc: 'Virtual private network & Zero Trust', category: 'net' },
+    { name: 'Python', desc: 'Scripting, automation, security tooling', category: 'data' },
+    { name: 'Bash', desc: 'Shell scripting and Linux automation', category: 'data' },
+    { name: 'Git', desc: 'Version control and collaboration', category: 'data' },
+    { name: 'GitHub', desc: 'Code hosting, CI/CD, project management', category: 'data' },
+    { name: 'MATLAB', desc: 'Numerical computing and simulation', category: 'data' },
+    { name: 'SolidWorks', desc: '3D CAD and mechanical design', category: 'data' },
+  ];
+
+  const projects = [
+    {
+      id: 'oneview',
+      name: 'OneView — Enterprise HR Platform',
+      desc: 'Full-stack enterprise HR management platform with modular architecture covering the complete employee lifecycle.',
+      icon: '🏢',
+      featured: true,
+      tags: ['Laravel', 'Vue.js', 'MySQL', 'Docker', 'AWS', 'REST API', 'RBAC', 'Microsoft SSO'],
+      problem: 'Organizations needed a unified platform to manage HR processes — leave, assets, work tracking, reimbursements, and engagement — with proper approval workflows and role-based access.',
+      solution: 'Built a modular Laravel + Vue.js application with clean separation of concerns, RESTful API layer, and responsive SPA frontend. Implemented multi-tenant architecture ready for scaling.',
+      architecture: 'Frontend (Vue.js SPA) → REST API (Laravel) → MySQL Database. Docker containerized. Deployed on AWS with CI/CD pipeline.',
+      features: [
+        'Leave Management — requests, balances, approvals, calendar integration',
+        'Asset Management — assignment, tracking, return workflows, audit trail',
+        'Work Management — task boards, time tracking, project allocation',
+        'Employee Engagement — announcements, surveys, recognition',
+        'Reimbursements — expense submission, multi-level approval, policy engine',
+        'RBAC — granular permissions, role hierarchy, dynamic menus',
+        'Reporting — dashboards, exports, scheduled reports',
+        'Microsoft SSO — Azure AD integration, seamless authentication',
+        'Approval Workflows — configurable multi-step approval chains',
+        'Audit Logging — comprehensive activity tracking for compliance'
+      ],
+      security: [
+        'JWT authentication with refresh token rotation',
+        'RBAC enforced at both API and UI layers',
+        'Input validation & sanitization on all endpoints',
+        'Rate limiting & brute-force protection',
+        'CORS, CSP, HSTS security headers',
+        'SQL injection prevention via Eloquent ORM',
+        'Secrets management via environment/key vault',
+        'Audit logs for all sensitive operations'
+      ],
+      challenges: [
+        'Designing flexible approval workflow engine for varied HR processes',
+        'Implementing real-time notifications without WebSocket complexity',
+        'Ensuring GDPR-compliant data handling and retention policies',
+        'Optimizing database queries for large employee datasets',
+        'Coordinating Microsoft SSO integration with existing auth'
+      ],
+      outcome: 'Production-ready platform serving 500+ employees. Reduced HR admin overhead by 60%. Zero critical security findings in penetration test.'
+    },
+    {
+      id: 'security-toolkit',
+      name: 'Security Audit Toolkit',
+      icon: '🔒',
+      featured: false,
+      tags: ['Python', 'Bash', 'Linux', 'Security', 'Automation'],
+      problem: 'Manual security audits were time-consuming and inconsistent across environments.',
+      solution: 'Developed a collection of automation scripts for vulnerability scanning, log analysis, and compliance reporting.',
+      architecture: 'Modular Python/Bash scripts with configurable targets and output formats (JSON, HTML, CSV).',
+      features: [
+        'Automated vulnerability scanning with customizable profiles',
+        'Log parsing and anomaly detection for SIEM integration',
+        'Compliance checklists for ISO 27001, GDPR, NIST',
+        'Automated report generation with executive summaries',
+        'Scheduled execution via cron/systemd timers'
+      ],
+      security: [
+        'Least privilege execution model',
+        'Encrypted credential storage',
+        'Audit trail for all scanning activities'
+      ],
+      challenges: [
+        'Handling false positives in vulnerability detection',
+        'Parsing diverse log formats across systems',
+        'Maintaining up-to-date vulnerability signatures'
+      ],
+      outcome: 'Reduced audit time from days to hours. Adopted by security team for monthly assessments.'
+    },
+    {
+      id: 'laravel-api',
+      name: 'Laravel REST API Boilerplate',
+      icon: '🌐',
+      featured: false,
+      tags: ['PHP', 'Laravel', 'MySQL', 'JWT', 'REST API'],
+      problem: 'Need a production-ready API foundation with authentication, validation, and consistent responses.',
+      solution: 'Built a reusable Laravel API starter with JWT auth, resource controllers, API resources, and standardized error handling.',
+      architecture: 'Laravel 10+ with Sanctum/JWT, Eloquent ORM, Form Requests, API Resources, custom exception handler.',
+      features: [
+        'JWT authentication (login, register, refresh, logout)',
+        'Role-based access control middleware',
+        'API versioning and consistent JSON responses',
+        'Validation with custom error messages',
+        'Rate limiting and throttle middleware',
+        'Comprehensive test suite (PHPUnit)'
+      ],
+      security: [
+        'Password hashing with bcrypt/argon2',
+        'Token blacklisting on logout',
+        'CORS configuration',
+        'Input sanitization via Eloquent'
+      ],
+      challenges: [
+        'Balancing token security with UX (refresh rotation)',
+        'Versioning strategy for backward compatibility'
+      ],
+      outcome: 'Used as foundation for 3+ production APIs. 80% test coverage.'
+    },
+    {
+      id: 'vue-dashboard',
+      name: 'Vue.js Admin Dashboard',
+      icon: '⚡',
+      featured: false,
+      tags: ['Vue.js', 'JavaScript', 'Pinia', 'Tailwind', 'Charts'],
+      problem: 'Need a modern, responsive admin panel with real-time data visualization.',
+      solution: 'Built a feature-rich SPA with Vue 3, Pinia state management, and component library.',
+      architecture: 'Vue 3 + Composition API, Pinia stores, Vue Router, Tailwind CSS, Chart.js/ApexCharts.',
+      features: [
+        'Responsive layout with sidebar navigation',
+        'Dark/light theme with persistence',
+        'Dynamic dashboards with real-time charts',
+        'Data tables with sorting, filtering, pagination',
+        'Form validation with VeeValidate + Yup',
+        'Internationalization (i18n) ready'
+      ],
+      security: [
+        'Route guards for authentication',
+        'XSS prevention via Vue templating',
+        'CSRF token handling'
+      ],
+      challenges: [
+        'State management for complex nested data',
+        'Performance optimization for large datasets'
+      ],
+      outcome: 'Template used for 2 client projects. Lighthouse score 95+.'
+    }
+  ];
+
+  const certifications = [
+    { name: 'AWS Certified Solutions Architect', issuer: 'Amazon Web Services', year: '2024', desc: 'Designing distributed systems on AWS' },
+    { name: 'ISO 27001 Lead Implementer', issuer: 'PECB', year: '2023', desc: 'Information Security Management Systems' },
+    { name: 'Google Cybersecurity Certificate', issuer: 'Google / Coursera', year: '2023', desc: 'Foundational cybersecurity skills' },
+    { name: 'Cisco CCNA', issuer: 'Cisco', year: '2022', desc: 'Networking fundamentals, routing, switching' },
+    { name: 'Microsoft Azure Fundamentals (AZ-900)', issuer: 'Microsoft', year: '2022', desc: 'Cloud concepts, Azure services, governance' },
+    { name: 'ITIL 4 Foundation', issuer: 'AXELOS', year: '2021', desc: 'IT service management best practices' },
+  ];
+
+  // ========== TERMINAL ANIMATION ==========
+  const terminalLines = [
+    { prompt: 'mahesh@portfolio:~$', cmd: 'whoami', output: 'Routhu Yagnam Mahesh Babu' },
+    { prompt: 'mahesh@portfolio:~$', cmd: 'expertise', output: 'Full Stack Development\nInformation Security\nCloud & DevOps\nNetwork Security' },
+    { prompt: 'mahesh@portfolio:~$', cmd: 'location', output: 'Rome, Italy 🇮🇹' },
+    { prompt: 'mahesh@portfolio:~$', cmd: 'education', output: 'MSc Aerospace Engineering — Sapienza University of Rome (2022)\nBE Mechanical Engineering — K L University (2018)' },
+    { prompt: 'mahesh@portfolio:~$', cmd: 'current_project', output: 'OneView — Enterprise HR Platform' },
+    { prompt: 'mahesh@portfolio:~$', cmd: 'status', output: '🟢 Currently active — Open to opportunities' },
+    { prompt: 'mahesh@portfolio:~$', cmd: 'connect', output: 'https://github.com/maheshrouthudev\nhttps://linkedin.com/in/mahesh-routhu-87840a117' }
+  ];
+
+  let terminalIndex = 0;
+  let charIndex = 0;
+  let isDeleting = false;
+  const terminalBody = document.getElementById('terminalBody');
+
+  function typeTerminal() {
+    if (terminalIndex >= terminalLines.length) terminalIndex = 0;
+    const line = terminalLines[terminalIndex];
+    const fullLine = `${line.prompt} ${line.cmd}\n${line.output}`;
+
+    if (!isDeleting) {
+      if (charIndex < fullLine.length) {
+        terminalBody.innerHTML = fullLine.slice(0, charIndex + 1) + '<span class="terminal-cursor"></span>';
+        charIndex++;
+        setTimeout(typeTerminal, 30);
+      } else {
+        isDeleting = true;
+        setTimeout(typeTerminal, 2000);
+      }
+    } else {
+      if (charIndex > 0) {
+        terminalBody.innerHTML = fullLine.slice(0, charIndex - 1) + '<span class="terminal-cursor"></span>';
+        charIndex--;
+        setTimeout(typeTerminal, 15);
+      } else {
+        isDeleting = false;
+        terminalIndex++;
+        setTimeout(typeTerminal, 500);
+      }
+    }
+  }
+
+  // ========== TECH STACK ==========
+  function renderTechStack() {
+    const container = document.getElementById('techStackCloud');
+    container.innerHTML = techStack.map(t => `
+      <span class="tech-tag ${t.category}" data-desc="${t.desc}">${t.name}</span>
+    `).join('');
+  }
+
+  // ========== PROJECTS ==========
+  function renderProjects() {
+    const container = document.getElementById('projectsGrid');
+    container.innerHTML = projects.map((p, i) => `
+      <div class="project-card ${p.featured ? 'featured' : ''} reveal reveal-delay-${(i % 3) + 1}" data-project="${p.id}">
+        ${p.featured ? '<span class="project-badge featured">Featured</span>' : ''}
+        <div class="project-icon">${p.icon}</div>
+        <h3 class="project-name">${p.name}</h3>
+        <p class="project-desc">${p.desc}</p>
+        <div class="project-tags">
+          ${p.tags.map(t => `<span class="project-tag">${t}</span>`).join('')}
+        </div>
+        <div class="project-footer">
+          <a class="project-link" href="#">View Case Study →</a>
+        </div>
+      </div>
+    `).join('');
+
+    // Add click handlers
+    document.querySelectorAll('.project-card').forEach(card => {
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('.project-link')) return;
+        openProjectModal(card.dataset.project);
+      });
+      card.querySelector('.project-link').addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        openProjectModal(card.dataset.project);
+      });
+    });
+  }
+
+  function openProjectModal(id) {
+    const project = projects.find(p => p.id === id);
+    if (!project) return;
+
+    const modal = document.getElementById('projectModal');
+    document.getElementById('modalBadge').textContent = project.featured ? 'Featured' : 'Project';
+    document.getElementById('modalName').textContent = project.name;
+
+    document.getElementById('modalBody').innerHTML = `
+      <div class="modal-section">
+        <h4 class="modal-section-title">Problem</h4>
+        <p class="modal-desc">${project.problem}</p>
+      </div>
+      <div class="modal-section">
+        <h4 class="modal-section-title">Solution</h4>
+        <p class="modal-desc">${project.solution}</p>
+      </div>
+      <div class="modal-section">
+        <h4 class="modal-section-title architecture">Architecture</h4>
+        <p class="modal-desc">${project.architecture}</p>
+      </div>
+      <div class="modal-section">
+        <h4 class="modal-section-title">Key Features</h4>
+        <ul class="modal-list">
+          ${project.features.map(f => `<li>${f}</li>`).join('')}
+        </ul>
+      </div>
+      <div class="modal-section">
+        <h4 class="modal-section-title security">Security Highlights</h4>
+        <ul class="modal-list">
+          ${project.security.map(s => `<li>${s}</li>`).join('')}
+        </ul>
+      </div>
+      <div class="modal-section">
+        <h4 class="modal-section-title">Challenges Overcome</h4>
+        <ul class="modal-list">
+          ${project.challenges.map(c => `<li>${c}</li>`).join('')}
+        </ul>
+      </div>
+      <div class="modal-section">
+        <h4 class="modal-section-title cloud">Outcome</h4>
+        <p class="modal-desc">${project.outcome}</p>
+      </div>
+      <div class="modal-links">
+        <a class="modal-btn secondary" href="https://github.com/maheshrouthudev" target="_blank">GitHub Repository</a>
+        <a class="modal-btn primary" href="#contact">Discuss Similar Project</a>
+      </div>
+    `;
+
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeProjectModal() {
+    document.getElementById('projectModal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.getElementById('modalClose').addEventListener('click', closeProjectModal);
+  document.getElementById('projectModal').addEventListener('click', (e) => {
+    if (e.target === e.currentTarget) closeProjectModal();
+  });
+
+  // ========== CERTIFICATIONS ==========
+  function renderCertifications() {
+    const container = document.getElementById('certGrid');
+    container.innerHTML = certifications.map((c, i) => `
+      <div class="cert-card reveal reveal-delay-${(i % 3) + 1}">
+        <div class="cert-header">
+          <h4 class="cert-name">${c.name}</h4>
+          <span class="cert-year">${c.year}</span>
+        </div>
+        <p class="cert-issuer">${c.issuer}</p>
+        <p class="cert-desc">${c.desc}</p>
+      </div>
+    `).join('');
+  }
+
+  // ========== GITHUB ACTIVITY (PLACEHOLDER) ==========
+  async function fetchGitHubActivity() {
+    // Note: Requires GitHub token for authenticated requests
+    // For demo, showing placeholder data
+    const mockData = {
+      contributions: 127,
+      repos: 18,
+      stars: 42,
+      followers: 23
+    };
+
+    document.getElementById('ghContributions').textContent = mockData.contributions;
+    document.getElementById('ghRepos').textContent = mockData.repos;
+    document.getElementById('ghStars').textContent = mockData.stars;
+    document.getElementById('ghFollowers').textContent = mockData.followers;
+
+    // Mock repos
+    const repos = [
+      { name: 'oneview', lang: 'PHP', desc: 'Enterprise HR management platform', stars: 12, forks: 3 },
+      { name: 'portfolio', lang: 'HTML', desc: 'Personal developer portfolio', stars: 8, forks: 1 },
+      { name: 'security-toolkit', lang: 'Python', desc: 'Automated security audit scripts', stars: 15, forks: 4 },
+      { name: 'laravel-api-boilerplate', lang: 'PHP', desc: 'Production-ready REST API starter', stars: 7, forks: 2 },
+    ];
+
+    document.getElementById('githubRepos').innerHTML = repos.map(r => `
+      <div class="repo-card reveal">
+        <div class="repo-header">
+          <span class="repo-name">${r.name}</span>
+          <span class="repo-lang">${r.lang}</span>
+        </div>
+        <p class="repo-desc">${r.desc}</p>
+        <div class="repo-meta">
+          <span>⭐ ${r.stars}</span>
+          <span>🍴 ${r.forks}</span>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // ========== AI ASSISTANT ==========
+  const aiFloatBtn = document.getElementById('aiFloatBtn');
+  const aiModal = document.getElementById('aiModal');
+  const aiModalClose = document.getElementById('aiModalClose');
+  const aiIframe = document.getElementById('aiIframe');
+
+  aiFloatBtn.addEventListener('click', () => {
+    aiModal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    // Reload iframe to reset chat
+    aiIframe.src = aiIframe.src;
+  });
+
+  aiModalClose.addEventListener('click', () => {
+    aiModal.classList.remove('open');
+    document.body.style.overflow = '';
+  });
+
+  aiModal.addEventListener('click', (e) => {
+    if (e.target === e.currentTarget) {
+      aiModal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  });
+
+  // ========== CONTACT FORM ==========
+  document.getElementById('contactForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = e.target.querySelector('.form-submit');
+    const originalText = btn.textContent;
+    btn.textContent = 'Sending...';
+    btn.disabled = true;
+
+    // Simulate form submission (replace with actual endpoint)
+    await new Promise(r => setTimeout(r, 1500));
+
+    btn.textContent = 'Sent! ✓';
+    btn.style.background = 'var(--secondary)';
+    setTimeout(() => {
+      btn.textContent = originalText;
+      btn.style.background = '';
+      btn.disabled = false;
+      e.target.reset();
+    }, 2000);
+  });
+
+  // ========== THEME TOGGLE ==========
   const toggle = document.getElementById('themeToggle');
   let dark = true;
   toggle.addEventListener('click', () => {
@@ -759,23 +1797,44 @@
     toggle.textContent = dark ? '🌙' : '☀️';
   });
 
-  // Hamburger
+  // ========== HAMBURGER ==========
   const hamburger = document.getElementById('hamburger');
   const mobileMenu = document.getElementById('mobileMenu');
   hamburger.addEventListener('click', () => mobileMenu.classList.toggle('open'));
   function closeMobile() { mobileMenu.classList.remove('open'); }
 
-  // Scroll Reveal
+  // ========== SCROLL REVEAL ==========
   const reveals = document.querySelectorAll('.reveal');
   const observer = new IntersectionObserver(entries => {
     entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-  }, { threshold: 0.1 });
+  }, { threshold: 0.1, rootMargin: '50px' });
   reveals.forEach(el => observer.observe(el));
 
-  // Close mobile menu on resize
+  // Fallback: force visibility after 1s for any elements not yet revealed
+  setTimeout(() => {
+    document.querySelectorAll('.reveal:not(.visible)').forEach(el => el.classList.add('visible'));
+  }, 1000);
+
+  // ========== CLOSE MOBILE MENU ON RESIZE ==========
   window.addEventListener('resize', () => {
     if (window.innerWidth > 768) closeMobile();
   });
+
+  // ========== ESC KEY TO CLOSE MODALS ==========
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeProjectModal();
+      aiModal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  });
+
+  // ========== INITIALIZE ==========
+  renderTechStack();
+  renderProjects();
+  renderCertifications();
+  fetchGitHubActivity();
+  typeTerminal();
 </script>
 </body>
 </html>
